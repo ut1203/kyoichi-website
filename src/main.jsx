@@ -1,8 +1,45 @@
 import React,{useEffect,useState}from"react";import{createRoot}from"react-dom/client";import"./style.css";
 const I=["https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85"];
 const S=[["INTERIOR","内装工事","住宅・店舗の内装工事を中心に、快適で居心地のよい空間をつくります。"],["RENOVATION","リノベーション","別荘・ホテルなどのリノベーションで、上質で快適な空間へと生まれ変わらせます。"],["EXTERIOR","エクステリア","住宅・非住宅に付帯するエクステリア工事で、建物と調和した快適な外部空間をつくります。"]];
-function Header({setPage}){return <header><button className="brand" onClick={()=>setPage("home")}><img src="/logo.jpeg"/><b>共一合同会社<small>KYOICHI LLC</small></b></button><nav>{[["home","ホーム"],["service","事業内容"],["works","施工実績"],["company","会社概要"],["contact","お問い合わせ"]].map(x=><button key={x[0]} onClick={()=>setPage(x[0])}>{x[1]}</button>)}</nav></header>}
-const Title=({en,jp,sub})=><div className="title"><small>{en}</small><h1>{jp}</h1>{sub&&<p>{sub}</p>}</div>;
+function Header({setPage}){
+  const [menuOpen,setMenuOpen]=useState(false);
+
+  const go=p=>{
+    setPage(p);
+    setMenuOpen(false);
+  };
+
+  return <header>
+    <button className="brand" onClick={()=>go("home")}>
+      <img src="/logo.jpeg"/>
+      <b>共一合同会社<small>KYOICHI LLC</small></b>
+    </button>
+
+    <button
+      className={"menuButton "+(menuOpen?"open":"")}
+      onClick={()=>setMenuOpen(!menuOpen)}
+      aria-label="メニュー"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav className={menuOpen?"show":""}>
+      {[
+        ["home","ホーム"],
+        ["service","事業内容"],
+        ["works","施工実績"],
+        ["company","会社概要"],
+        ["contact","お問い合わせ"]
+      ].map(x=>
+        <button key={x[0]} onClick={()=>go(x[0])}>
+          {x[1]}
+        </button>
+      )}
+    </nav>
+  </header>
+}const Title=({en,jp,sub})=><div className="title"><small>{en}</small><h1>{jp}</h1>{sub&&<p>{sub}</p>}</div>;
 function Cards(){return <div className="cards">{S.map((s,i)=><article className="card" key={s[0]}><img src={I[i]}/><div className="num">0{i+1} ─────</div><small>{s[0]}</small><h2>{s[1]}</h2><p>{s[2]}</p></article>)}</div>}
 function Home({setPage}){return <><section className="hero"><div><small>KYOICHI LLC</small><h1>空間に、<br/>新たな価値を。</h1><p>内装からリノベーション、エクステリアまで。<br/>空間づくりをトータルでサポートします。</p></div></section><section className="wrap"><Title en="SERVICE" jp="事業内容"/><Cards/><button className="more" onClick={()=>setPage("service")}>事業内容を見る →</button></section><section className="dark"><small>VALUE</small><h2>確かな技術で、<br/>これからの暮らしをつくる。</h2></section><section className="wrap"><Title en="WORKS" jp="施工実績"/><WorksGrid/><button className="more" onClick={()=>setPage("works")}>施工実績を見る →</button></section></>}
 function Service(){return <main className="wrap page"><Title en="SERVICE" jp="事業内容" sub="内装からリノベーション、エクステリアまで。空間づくりをトータルでサポートします。"/>{S.map((s,i)=><section className="detail" key={s[0]}><img src={I[i]}/><div><small>0{i+1}　{s[0]}</small><h2>{s[1]}</h2><p>{s[2]}</p><p>用途やご要望を丁寧に伺い、デザイン性と使いやすさのバランスを大切に施工します。</p></div></section>)}</main>}
