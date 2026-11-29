@@ -1,83 +1,43 @@
-*{box-sizing:border-box}body{margin:0;color:#17221d;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}button{font:inherit}header{height:78px;display:flex;align-items:center;padding:7px 5%;position:sticky;top:0;background:#fffffff5;z-index:10;border-bottom:1px solid #eee}.brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer}.brand img{width:48px;height:48px;object-fit:contain}.brand b{font-family:serif;font-size:18px;text-align:left}.brand small{display:block;font:8px sans-serif;letter-spacing:.2em}nav{margin-left:auto;display:flex;gap:24px}nav button{background:none;border:0;cursor:pointer;font-size:12px}.hero{height:calc(100vh - 78px);min-height:620px;display:flex;align-items:center;padding:7%;color:#fff;background:linear-gradient(90deg,#07110caa,#07110c10),url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1900&q=88") center/cover;animation:fade 1s}.hero h1{font:400 clamp(48px,7vw,88px)/1.35 serif;margin:15px 0}.hero p{line-height:2}.wrap{max-width:1450px;margin:auto;padding:100px 5%}.page{min-height:75vh}.title{margin-bottom:48px}.title small,.detail small{letter-spacing:.22em;color:#557466}.title h1{font:400 48px serif;margin:8px 0 15px}.title p{line-height:2;color:#5c665f}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.card img,.work img,.detail img{width:100%;aspect-ratio:1.4;object-fit:cover}.num{margin-top:18px}.card h2,.detail h2{font:400 27px serif}.card p,.detail p{font-size:13px;line-height:2}.more{display:block;margin:50px auto 0;padding:14px 28px;border:1px solid #9ca69f;background:white;cursor:pointer}.dark{padding:100px 7%;background:#14231c;color:#fff}.dark h2{font:400 48px/1.5 serif}.works{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.work{position:relative}.work span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:10px}.note{font-size:12px;color:#777;margin-top:25px}.detail{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding:60px 0;border-bottom:1px solid #ddd}.company{display:grid;grid-template-columns:.8fr 1.4fr;gap:70px}.company h2{font:400 38px/1.5 serif}.company dl{display:grid;grid-template-columns:130px 1fr;margin:0}.company dt,.company dd{padding:18px 0;border-bottom:1px solid #ddd;font-size:13px;line-height:1.8}.company dd{margin:0}.contact{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}.contact a{font:32px serif}.contact form{display:grid;gap:18px}.contact input,.contact textarea{display:block;width:100%;margin-top:7px;padding:14px;border:1px solid #ccc}.contact form button{padding:16px;border:0;background:#14231c;color:#fff}footer{padding:40px 5%;border-top:1px solid #eee;font-size:11px;line-height:1.8}footer img{width:50px;height:50px;object-fit:contain;vertical-align:middle;margin-right:10px}@keyframes fade{from{opacity:.3}to{opacity:1}}@media(max-width:700px){header{height:68px;padding:6px 18px}.brand img{width:39px;height:39px}.brand b{font-size:14px}nav{gap:7px;overflow:auto;margin-left:10px}nav button{font-size:10px;white-space:nowrap}.hero{height:700px;padding:24px}.hero h1{font-size:45px}.wrap{padding:70px 22px}.title h1{font-size:36px}.cards,.detail,.company,.contact{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr}.company dl{grid-template-columns:95px 1fr}.dark{padding:70px 24px}.dark h2{font-size:36px}}.menuButton{
-  display:none;
+*{box-sizing:border-box}body{margin:0;color:#17221d;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}button{font:inherit}header{height:78px;display:flex;align-items:center;padding:7px 5%;position:sticky;top:0;background:#fffffff5;z-index:10;border-bottom:1px solid #eee}.brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer}.brand img{width:48px;height:48px;object-fit:contain}.brand b{font-family:serif;font-size:18px;text-align:left}.brand small{display:block;font:8px sans-serif;letter-spacing:.2em}nav{margin-left:auto;display:flex;gap:24px}nav button{background:none;border:0;cursor:pointer;font-size:12px}.hero{height:calc(100vh - 78px);min-height:620px;display:flex;align-items:center;padding:7%;color:#fff;background:linear-gradient(90deg,#07110caa,#07110c10),url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1900&q=88") center/cover;animation:fade 1s}.hero h1{font:400 clamp(48px,7vw,88px)/1.35 serif;margin:15px 0}.hero p{line-height:2}.wrap{max-width:1450px;margin:auto;padding:100px 5%}.page{min-height:75vh}.title{margin-bottom:48px}.title small,.detail small{letter-spacing:.22em;color:#557466}.title h1{font:400 48px serif;margin:8px 0 15px}.title p{line-height:2;color:#5c665f}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.card img,.work img,.detail img{width:100%;aspect-ratio:1.4;object-fit:cover}.num{margin-top:18px}.card h2,.detail h2{font:400 27px serif}.card p,.detail p{font-size:13px;line-height:2}.more{display:block;margin:50px auto 0;padding:14px 28px;border:1px solid #9ca69f;background:white;cursor:pointer}.dark{padding:100px 7%;background:#14231c;color:#fff}.dark h2{font:400 48px/1.5 serif}.works{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.work{position:relative}.work span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:10px}.note{font-size:12px;color:#777;margin-top:25px}.detail{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding:60px 0;border-bottom:1px solid #ddd}.company{display:grid;grid-template-columns:.8fr 1.4fr;gap:70px}.company h2{font:400 38px/1.5 serif}.company dl{display:grid;grid-template-columns:130px 1fr;margin:0}.company dt,.company dd{padding:18px 0;border-bottom:1px solid #ddd;font-size:13px;line-height:1.8}.company dd{margin:0}.contact{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}.contact a{font:32px serif}.contact form{display:grid;gap:18px}.contact input,.contact textarea{display:block;width:100%;margin-top:7px;padding:14px;border:1px solid #ccc}.contact form button{padding:16px;border:0;background:#14231c;color:#fff}footer{padding:40px 5%;border-top:1px solid #eee;font-size:11px;line-height:1.8}footer img{width:50px;height:50px;object-fit:contain;vertical-align:middle;margin-right:10px}@keyframes fade{from{opacity:.3}to{opacity:1}}@media(max-width:700px){header{height:68px;padding:6px 18px}.brand img{width:39px;height:39px}.brand b{font-size:14px}nav{gap:7px;overflow:auto;margin-left:10px}nav button{font-size:10px;white-space:nowrap}.hero{height:700px;padding:24px}.hero h1{font-size:45px}.wrap{padding:70px 22px}.title h1{font-size:36px}.cards,.detail,.company,.contact{grid-template-columns:1fr}.works{grid-template-columns:1fr 1fr}.company dl{grid-template-columns:95px 1fr}.dark{padding:70px 24px}.dark h2{font-size:36px}}
+
+/* 施工実績：公開準備中 */
+.comingSoon{
+  min-height:300px;
+  padding:55px 24px;
+  background:#14231c;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
-
+.comingSoon small{
+  color:#b8c8be;
+  font-size:10px;
+  letter-spacing:.28em;
+}
+.comingSoon h2{
+  margin:22px 0 12px;
+  font:400 clamp(30px,5vw,48px)/1.2 Georgia,serif;
+  letter-spacing:.12em;
+}
+.comingSoon p{
+  margin:0;
+  color:#d0d8d2;
+  font-size:13px;
+  letter-spacing:.06em;
+  line-height:1.8;
+}
+.comingSoonLine{
+  width:54px;
+  height:1px;
+  background:#82988b;
+}
 @media(max-width:700px){
-
-  header{
-    height:68px;
-    padding:7px 18px;
-    justify-content:space-between;
+  .comingSoon{
+    min-height:250px;
+    padding:42px 18px;
   }
-
-  .brand{
-    gap:9px;
-    padding:0;
-    flex-shrink:0;
-  }
-
-  .brand img{
-    width:42px;
-    height:42px;
-  }
-
-  .brand b{
-    font-size:14px;
-    white-space:nowrap;
-    line-height:1.25;
-  }
-
-  .brand small{
-    font-size:7px;
-    margin-top:3px;
-  }
-
-  .menuButton{
-    display:flex;
-    width:42px;
-    height:42px;
-    padding:9px;
-    border:0;
-    background:none;
-    flex-direction:column;
-    justify-content:center;
-    gap:5px;
-    cursor:pointer;
-    z-index:12;
-  }
-
-  .menuButton span{
-    display:block;
-    width:24px;
-    height:1px;
-    background:#17221d;
-  }
-
-  header nav{
-    display:none;
-    position:absolute;
-    top:68px;
-    left:0;
-    right:0;
-    margin:0;
-    padding:25px 22px;
-    background:#fff;
-    border-top:1px solid #eee;
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
-    flex-direction:column;
-    gap:0;
-    overflow:visible;
-  }
-
-  header nav.show{
-    display:flex;
-  }
-
-  header nav button{
-    width:100%;
-    padding:16px 0;
-    text-align:left;
-    font-size:14px;
-    border-bottom:1px solid #eee;
-  }
+  .comingSoon h2{font-size:30px;}
 }
