@@ -233,14 +233,77 @@ function Contact() {
   );
 }
 
+
+const SEO = {
+  home: {
+    title: "共一合同会社｜愛知県の内装工事・リノベーション",
+    description: "愛知県の共一合同会社。住宅・店舗の内装工事、別荘・ホテルのリノベーション、エクステリア工事まで、空間づくりをトータルでサポートします。"
+  },
+  service: {
+    title: "事業内容｜内装工事・リノベーション・エクステリア｜共一合同会社",
+    description: "共一合同会社の事業内容。住宅・店舗の内装工事、別荘・ホテルのリノベーション、住宅・非住宅のエクステリア工事に対応しています。"
+  },
+  works: {
+    title: "施工実績｜共一合同会社",
+    description: "共一合同会社の施工実績をご紹介します。住宅・店舗の内装工事、リノベーション、エクステリア工事の実績を順次公開予定です。"
+  },
+  company: {
+    title: "会社概要｜共一合同会社｜愛知県知多郡武豊町",
+    description: "愛知県知多郡武豊町に本社を構える共一合同会社の会社概要です。会社情報、所在地、代表者、事業内容、建設業許可をご紹介します。"
+  },
+  contact: {
+    title: "お問い合わせ・お見積り相談｜共一合同会社",
+    description: "共一合同会社へのお問い合わせはこちら。内装工事、リノベーション、エクステリア工事のご相談・お見積りを受け付けています。"
+  }
+};
+
 function App() {
   const [page, setPage] = useState(location.hash.slice(1) || "home");
 
   useEffect(() => {
-    const f = () => setPage(location.hash.slice(1) || "home");
+    const f = () => {
+      setPage(location.hash.slice(1) || "home");
+    };
+
     addEventListener("hashchange", f);
     return () => removeEventListener("hashchange", f);
   }, []);
+
+  // ページごとのSEO設定
+  useEffect(() => {
+    const seo = SEO[page] || SEO.home;
+
+    document.title = seo.title;
+
+    let description = document.querySelector(
+      'meta[name="description"]'
+    );
+
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.appendChild(description);
+    }
+
+    description.setAttribute("content", seo.description);
+
+    // SNS共有時のタイトル・説明文
+    const ogTitle = document.querySelector(
+      'meta[property="og:title"]'
+    );
+
+    if (ogTitle) {
+      ogTitle.setAttribute("content", seo.title);
+    }
+
+    const ogDescription = document.querySelector(
+      'meta[property="og:description"]'
+    );
+
+    if (ogDescription) {
+      ogDescription.setAttribute("content", seo.description);
+    }
+  }, [page]);
 
   const go = p => {
     location.hash = p;
