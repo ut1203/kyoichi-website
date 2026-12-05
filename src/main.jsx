@@ -148,7 +148,6 @@ function Company() {
           <dd>〒470-2337 愛知県知多郡武豊町字エケ屋敷23番地1</dd>
           <dt>豊明事務所</dt>
           <dd>〒470-1113 愛知県豊明市新田町錦4-14</dd>
-          <dd>0562-85-1051</dd>
           <dt>事業内容</dt>
           <dd>
             住宅・店舗内装工事<br />
@@ -172,10 +171,6 @@ function Contact() {
         sub="ご相談・お見積りなど、お気軽にお問い合わせください。"
       />
       <div className="contact">
-        <div>
-          <h2>お電話でのお問い合わせ</h2>
-          <a href="tel:0562851051">0562-85-1051</a>
-        </div>
 
         <form
           action="https://formspree.io/f/xoedzpyw"
@@ -317,7 +312,6 @@ function App() {
         <b>共一合同会社</b>
         <p>
           〒470-2337 愛知県知多郡武豊町字エケ屋敷23番地1<br />
-          TEL 0562-85-1051
         </p>
         <small>© 2026 共一合同会社. All Rights Reserved.</small>
       </footer>
