@@ -148,7 +148,6 @@ function Company() {
           <dd>〒470-2337 愛知県知多郡武豊町字エケ屋敷23番地1</dd>
           <dt>豊明事務所</dt>
           <dd>〒470-1113 愛知県豊明市新田町錦4-14</dd>
-          <dt>電話番号</dt>
           <dd>0562-85-1051</dd>
           <dt>事業内容</dt>
           <dd>
@@ -205,15 +204,6 @@ function Contact() {
               name="email"
               autoComplete="email"
               required
-            />
-          </label>
-
-          <label>
-            電話番号
-            <input
-              type="tel"
-              name="phone"
-              autoComplete="tel"
             />
           </label>
 
